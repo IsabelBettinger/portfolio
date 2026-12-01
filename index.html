@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>document.documentElement.classList.add('js');</script>
+<script defer data-domain="isabelbettinger.github.io" src="https://plausible.io/js/script.js"></script>
+<script src="posthog-init.js"></script>
 <style>
 /* ═══ TOKENS (Stitch-Entwurf "Modern Slate Tech", Stand im Duplikat-Projekt) ═══ */
 :root{
@@ -176,6 +178,32 @@ section{padding:clamp(3rem,6vw,5rem) 0;border-bottom:1px solid var(--border-tech
   border-top:1px solid var(--border-tech);margin-top:2rem;padding-top:1.5rem;
 }
 .card .card-foot span{white-space:nowrap;}
+
+/* ═══ PRODUCT MANAGER POSITIONING ═══ */
+.pm-profile{margin-top:1.5rem;color:var(--charcoal);}
+.pm-universe-map{background:#fff;border:1px solid #b9c7d8;padding:clamp(.9rem,2vw,1.2rem);box-shadow:4px 4px 0 #c4cfdb;}
+.pm-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.35rem;}
+.pm-map-head h4{font-size:1.05rem;}
+.pm-map-head span{font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);}
+.pm-lane{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;align-items:center;padding:.85rem 0;border-top:1px solid #e4ebf3;}
+.pm-lane:first-of-type{border-top:0;}
+.pm-lane-label{font-size:.75rem;font-weight:700;}
+.pm-lane-label small{display:block;color:var(--text-muted);font-size:.65rem;font-weight:400;line-height:1.35;margin-top:.18rem;}
+.pm-track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.pm-track::before{content:'';position:absolute;left:0;right:0;top:1.8rem;height:1px;background:#ccd8e5;}
+.pm-option{position:relative;z-index:1;background:#edf4fc;border:1px solid #c7d9ec;padding:.6rem .55rem;min-height:3.6rem;}
+.pm-option strong{display:block;font-size:.75rem;line-height:1.2;}
+.pm-option span{display:block;color:var(--text-muted);font-size:.63rem;line-height:1.25;margin-top:.2rem;}
+.pm-option.is-me{background:#fff0f0;border:2px solid #e52b2b;padding:calc(.6rem - 1px);}
+.pm-option.is-me strong{color:#b11f1f;}
+.pm-option.is-me::after{content:'ME';position:absolute;right:.45rem;top:.42rem;font-family:var(--font-mono);font-size:.5rem;font-weight:700;letter-spacing:.08em;color:#e52b2b;}
+.pm-fit-range{grid-column:1 / 4;margin:-.2rem 0 .15rem;border-top:2px solid #e52b2b;padding-top:.3rem;text-align:center;font-family:var(--font-mono);font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e52b2b;}
+.pm-support-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-top:1rem;border-top:1px solid #e4ebf3;padding-top:1rem;}
+.pm-support{padding-top:0;}
+.pm-support h4{font-size:.9rem;margin-bottom:.3rem;}
+.pm-support p{color:var(--text-dim);font-size:.75rem;line-height:1.45;}
+.pm-tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem;}
+.pm-tag{font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#fff0f0;border:1px solid #e52b2b;color:#b11f1f;padding:.35rem .5rem;}
 .card-foot .m{color:var(--accent);font-weight:700;}
 
 /* ═══ HERO ═══ */
@@ -234,6 +262,10 @@ section{padding:clamp(3rem,6vw,5rem) 0;border-bottom:1px solid var(--border-tech
   border-top:1px solid var(--border-tech);margin-top:1.5rem;padding-top:1rem;
 }
 .proj-foot span{font-family:var(--font-mono);font-size:.6875rem;color:var(--text-dim);}
+.project-teaser{border-style:dashed;background:var(--surface-paper);box-shadow:none;cursor:default;}
+.project-teaser:hover{border-color:var(--border-tech);box-shadow:none;}
+.teaser-art{min-height:182px;display:grid;place-items:center;background:var(--surface);border:1px dashed var(--border-tech);color:var(--text-muted);margin-bottom:1.25rem;}
+.teaser-art i{font-size:2rem;color:var(--accent);}
 
 /* ═══ ACCORDIONS (native <details>) ═══ */
 .ac-group{display:flex;flex-direction:column;gap:1rem;}
@@ -395,6 +427,8 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
   .hero-portrait{justify-self:center;max-width:380px;}
   .proj-grid,.edu-grid,.skills-grid{grid-template-columns:1fr;}
   .tool-grid{grid-template-columns:repeat(2,1fr);}
+  .pm-map-head{display:block;}
+  .pm-map-head span{display:block;margin-top:.35rem;}
   summary.ac-head{flex-wrap:wrap;row-gap:.75rem;padding:1.25rem;}
   .summary-copy{flex-basis:100%;order:2;}
   .ac-meta{margin-left:auto;}
@@ -406,6 +440,9 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
   .hero-actions,.contact-actions{flex-direction:column;align-items:stretch;}
   .btn{justify-content:center;}
   .date-chip{font-size:.6875rem;padding:.2rem .5rem;}
+  .pm-lane{grid-template-columns:1fr;gap:.55rem;}
+  .pm-track{grid-template-columns:repeat(3,1fr);}
+  .pm-support-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -418,6 +455,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
     <nav class="nav-links" id="nav-links">
       <a href="#home" class="active">Home</a>
       <a href="#projects">Case Studies</a>
+      <a href="#ai-projects">AI Projects</a>
       <a href="#experience">Career Record</a>
       <a href="#competencies">Competencies</a>
       <a href="#education">Education</a>
@@ -437,6 +475,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <div class="mobile-nav" id="mobile-nav">
   <a href="#home" onclick="closeMenu()">Home</a>
   <a href="#projects" onclick="closeMenu()">Case Studies</a>
+  <a href="#ai-projects" onclick="closeMenu()">AI Projects</a>
   <a href="#experience" onclick="closeMenu()">Career Record</a>
   <a href="#competencies" onclick="closeMenu()">Competencies</a>
   <a href="#education" onclick="closeMenu()">Education</a>
@@ -479,13 +518,25 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <section id="summary">
   <div class="container reveal">
     <div class="section-head wide">
-      <span class="kicker-plain">[ 00 // Summary Matrix ]</span>
+      <span class="kicker-plain">[ 00 // Positioning ]</span>
       <h2>Delivering clarity and value across the full&nbsp;product lifecycle</h2>
     </div>
     <div class="card">
       <h3>Who I am</h3>
       <p>Making the digital world work better and creating value isn't just my job title; it's a mandate. I'm a Product Manager with 5+ years of experience who champions user-centered design to deliver unapologetic value from day one. Highly motivated, curious and a natural leader. Whether it's defining strategy, streamlining operations, or perfecting the user experience, my goal is simple: build what matters, and leave the rest on the cutting room floor.</p>
       <p class="card-foot"><span>#CROSS-FUNCTIONAL LEADER //</span> <span>#STRATEGIC THINKER //</span> <span>#ANALYTICAL EMPATH //</span> <span>#CURIOUS PROBLEM SOLVER</span></p>
+    </div>
+    <div class="pm-profile" aria-label="My Product Manager positioning">
+      <div class="pm-universe-map">
+        <div class="pm-map-head"><h4>My position in the product universe</h4><span>Compare the context</span></div>
+        <div class="pm-lane"><div class="pm-lane-label">Customer context<small>Who is the product for?</small></div><div class="pm-track"><div class="pm-option"><strong>Internal</strong><span>Teams and processes</span></div><div class="pm-option"><strong>B2C</strong><span>Many end users</span></div><div class="pm-option is-me"><strong>B2B</strong><span>Buyers and users</span></div></div></div>
+        <div class="pm-lane"><div class="pm-lane-label">My main focus<small>What do I focus on?</small></div><div class="pm-track"><div class="pm-option"><strong>Growth</strong><span>Activation and revenue</span></div><div class="pm-option is-me"><strong>Core</strong><span>Product value and adoption</span></div><div class="pm-option"><strong>Platform / Technical</strong><span>Systems others build on</span></div></div></div>
+        <div class="pm-lane"><div class="pm-lane-label">Company stage<small>In which stage is the company?</small></div><div class="pm-track"><div class="pm-option is-me"><strong>Startup</strong><span>Find what works</span></div><div class="pm-option is-me"><strong>Scale-up</strong><span>Make what works repeatable</span></div><div class="pm-option"><strong>Enterprise</strong><span>Specialist structures</span></div><div class="pm-fit-range">Strong fit: startup to scale-up</div></div></div>
+        <div class="pm-support-grid">
+          <div class="pm-support"><h4>Best fit</h4><p>B2B companies moving from product discovery into repeatable growth, especially when the core product has to mature without losing user value.</p></div>
+          <div class="pm-support"><h4>Additional strengths</h4><p>Capabilities I can also bring to the product team.</p><div class="pm-tags"><span class="pm-tag">Data</span><span class="pm-tag">AI</span><span class="pm-tag">UX</span></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -542,11 +593,41 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
   </div>
 </section>
 
+<!-- ═══ AI PROJECTS ═══ -->
+<section id="ai-projects">
+  <div class="container reveal">
+    <div class="section-head">
+      <span class="kicker-plain">[ 02 // AI Projects ]</span>
+      <h2>AI Projects</h2>
+      <p class="section-sub">Applied AI across product features, learning, and independent projects.</p>
+    </div>
+    <div class="proj-grid">
+      <a class="proj-card corner-ticks" href="projekt-google-discover.html" aria-label="AI Project: Google Discover Insights">
+        <div class="badges"><span class="tag">AI Feature</span><span class="tag tag-dark">Google Discover</span></div>
+        <div class="proj-image">
+          <img src="project-google-discover.png" alt="Illustration: Analysis of Google Discover content" width="1955" height="1186">
+        </div>
+        <h3>Google Discover Insights</h3>
+        <p>AI-powered topic clusters turned Google Discover data into strategic insights for publishers. I led the new analysis area from discovery to launch, adding a continuous data history and anonymized competitor comparison.</p>
+        <div class="proj-foot"><span>[ AI-Powered Topic Analysis ]</span><span class="icon-btn" aria-hidden="true"><i class="fas fa-arrow-right" style="font-size:.75rem"></i></span></div>
+      </a>
+
+      <article class="proj-card project-teaser" aria-label="More AI projects coming soon">
+        <div class="badges"><span class="tag">Coming Soon</span><span class="tag tag-dark">AI Projects</span></div>
+        <div class="teaser-art" aria-hidden="true"><i class="fas fa-person-digging"></i></div>
+        <h3>More AI projects are on the way</h3>
+        <p>New experiments and projects are in progress. Check back soon.</p>
+        <div class="proj-foot"><span>[ UNDER CONSTRUCTION ]</span><span aria-hidden="true">✦</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ EXPERIENCE ═══ -->
 <section id="experience">
   <div class="container reveal">
     <div class="section-head">
-      <span class="kicker-plain">[ 02 // Career Record ]</span>
+      <span class="kicker-plain">[ 03 // Career Record ]</span>
       <h2>Professional Experience</h2>
       <p class="section-sub">Comprehensive career history leading B2B product strategy, roadmap execution, and cross-functional teams.</p>
     </div>
@@ -644,7 +725,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <section id="competencies">
   <div class="container reveal">
     <div class="section-head">
-      <span class="kicker-plain">[ 03 // Competencies ]</span>
+      <span class="kicker-plain">[ 04 // Competencies ]</span>
       <h2>Skills &amp; Tooling</h2>
       <p class="section-sub">Strategic domain mastery, tooling, and communication excellence.</p>
     </div>
@@ -742,7 +823,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <section id="education">
   <div class="container reveal">
     <div class="section-head">
-      <span class="kicker-plain">[ 04 // Education ]</span>
+      <span class="kicker-plain">[ 05 // Education ]</span>
       <h2>Education &amp; Credentials</h2>
       <p class="section-sub">Academic grounding in social sciences paired with specialized product management certifications.</p>
     </div>
@@ -797,7 +878,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <section id="personal">
   <div class="container reveal">
     <div class="section-head">
-      <span class="kicker-plain">[ 05 // Personal ]</span>
+      <span class="kicker-plain">[ 06 // Personal ]</span>
       <h2>Personal Elements</h2>
       <p class="section-sub">Behind every professional is a person. Here's a glimpse into my life outside of work.</p>
     </div>
@@ -846,7 +927,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
 <section id="contact">
   <div class="container contact-wrap reveal">
     <div class="contact-card corner-ticks">
-      <span class="kicker-plain">[ 06 // Connect ]</span>
+      <span class="kicker-plain">[ 07 // Connect ]</span>
       <h2>Let's Talk</h2>
       <p>Whether it's a job opportunity, a project, or just a good conversation about product management, I'd love to hear from you. Feel free to send me a message.</p>
       <div class="contact-actions">
@@ -869,6 +950,7 @@ footer{background:var(--surface-paper);border-top:1px solid var(--border-tech);
       </div>
       <nav class="footer-links">
         <a href="#projects">Case Studies</a>
+        <a href="#ai-projects">AI Projects</a>
         <a href="#experience">Career Record</a>
         <a href="#competencies">Competencies</a>
         <a href="#education">Education</a>
@@ -913,6 +995,43 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+const portfolioLogger = {
+  info(body, attributes) {
+    if (window.posthog && window.posthog.logger && typeof window.posthog.logger.info === 'function') {
+      window.posthog.logger.info(body, attributes);
+    }
+  }
+};
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || !window.posthog || typeof window.posthog.capture !== 'function') return;
+
+  if (link.matches('.proj-card')) {
+    const caseStudy = link.getAttribute('href').replace(/-de(?=\.html$)/, '').replace('projekt-', '').replace('.html', '');
+    const attributes = { case_study: caseStudy, locale: document.documentElement.lang };
+    window.posthog.capture('case_study_opened', attributes);
+    portfolioLogger.info('portfolio case study opened', attributes);
+  } else if (link.closest('.contact-actions')) {
+    const channel = link.href.startsWith('mailto:') ? 'email' : 'linkedin';
+    const attributes = { channel, locale: document.documentElement.lang };
+    window.posthog.capture('contact_cta_clicked', attributes);
+    portfolioLogger.info('portfolio contact CTA clicked', attributes);
+  }
+});
+
+// Privacy-friendly click analytics for navigational links (without query strings or fragments).
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || typeof window.plausible !== 'function') return;
+  const destination = new URL(link.href, location.href);
+  window.plausible('Link Click', { props: {
+    label: (link.innerText || link.getAttribute('aria-label') || 'link').trim().slice(0, 80),
+    destination: destination.origin === location.origin ? destination.pathname : destination.hostname,
+    kind: destination.origin === location.origin ? 'internal' : 'external'
+  }});
+});
+
 const navLinks = [...document.querySelectorAll('#nav-links a')];
 const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const spy = new IntersectionObserver((entries) => {
@@ -922,6 +1041,7 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => spy.observe(s));
+
 </script>
 </body>
 </html>

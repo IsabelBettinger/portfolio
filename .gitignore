@@ -6,3 +6,4 @@ portfolio-live-backup-*.zip
 
 # macOS
 .DS_Store
+.env
